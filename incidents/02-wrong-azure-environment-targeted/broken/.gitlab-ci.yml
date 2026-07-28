@@ -1,0 +1,20 @@
+stages:
+  - deploy
+
+deploy_development:
+  stage: deploy
+  image: hashicorp/terraform:1.9
+
+  variables:
+    ENVIRONMENT: "dev"
+
+    # Incorrect: a development job uses production targets.
+    AZURE_SUBSCRIPTION_ID: "$AZURE_SUBSCRIPTION_ID_PROD"
+    TF_BACKEND_KEY: "envs/prod/platform.tfstate"
+    TF_VAR_environment: "prod"
+    TF_VAR_resource_group_name: "rg-platform-prod-weu-001"
+
+  script:
+    - terraform init -backend-config="key=${TF_BACKEND_KEY}"
+    - terraform plan -out=tfplan
+    - terraform apply -auto-approve tfplan

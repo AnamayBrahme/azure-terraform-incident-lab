@@ -1,0 +1,7 @@
+environment         = "staging"
+location            = "westeurope"
+resource_group_name = "rg-platform-staging-weu-001"
+
+# Supply through a protected CI/CD variable.
+# Never commit a real subscription ID.
+subscription_id = "00000000-0000-0000-0000-000000000002"

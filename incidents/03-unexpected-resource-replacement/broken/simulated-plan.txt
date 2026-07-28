@@ -1,0 +1,20 @@
+Terraform will perform the following actions:
+
+  # azurerm_storage_account.platform must be replaced
+-/+ resource "azurerm_storage_account" "platform" {
+      ~ id   = "/subscriptions/00000000-0000-0000-0000-000000000003/resourceGroups/rg-platform-prod-weu-001/providers/Microsoft.Storage/storageAccounts/stplatformprodweu001" -> (known after apply)
+      ~ name = "stplatformprodweu001" -> "stplatformproductionweu001" # forces replacement
+        tags = {
+          "environment" = "prod"
+          "incident"    = "03-unexpected-resource-replacement"
+          "managed_by"  = "terraform"
+          "project"     = "azure-terraform-incident-lab"
+        }
+    }
+
+Plan: 1 to add, 0 to change, 1 to destroy.
+
+Warning: This plan includes a resource replacement.
+
+A replacement is represented by delete and create actions.
+Review the ForceNew attribute before applying.

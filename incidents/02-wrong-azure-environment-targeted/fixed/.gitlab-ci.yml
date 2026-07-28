@@ -1,0 +1,62 @@
+stages:
+  - validate
+  - plan
+  - deploy
+
+terraform_validate:
+  stage: validate
+  image: hashicorp/terraform:1.9
+  script:
+    - terraform fmt -check -recursive
+    - terraform init -backend=false
+    - terraform validate
+
+plan_dev:
+  stage: plan
+  image: hashicorp/terraform:1.9
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
+  environment:
+    name: development
+  script:
+    - cd incidents/02-wrong-azure-environment-targeted/fixed
+    - terraform init -backend-config=environments/dev/backend.hcl
+    - terraform plan -var-file=environments/dev/terraform.tfvars -out=dev.tfplan
+
+deploy_dev:
+  stage: deploy
+  image: hashicorp/terraform:1.9
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
+  environment:
+    name: development
+  script:
+    - echo "Production credentials are not available to this job."
+    - echo "A real implementation would authenticate with the dev-only Azure identity."
+    - echo "terraform apply dev.tfplan"
+
+plan_prod:
+  stage: plan
+  image: hashicorp/terraform:1.9
+  rules:
+    - if: '$CI_COMMIT_TAG =~ /^v\d+\.\d+\.\d+$/'
+  environment:
+    name: production
+  script:
+    - cd incidents/02-wrong-azure-environment-targeted/fixed
+    - terraform init -backend-config=environments/prod/backend.hcl
+    - terraform plan -var-file=environments/prod/terraform.tfvars -out=prod.tfplan
+
+deploy_prod:
+  stage: deploy
+  image: hashicorp/terraform:1.9
+  rules:
+    - if: '$CI_COMMIT_TAG =~ /^v\d+\.\d+\.\d+$/'
+  when: manual
+  allow_failure: false
+  environment:
+    name: production
+  script:
+    - echo "Production deployment requires an approved manual action."
+    - echo "A real implementation would use a production-only Azure identity."
+    - echo "terraform apply prod.tfplan"

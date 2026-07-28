@@ -1,0 +1,11 @@
+Terraform will perform the following actions:
+
+  # azurerm_storage_account.platform has moved to azurerm_storage_account.production
+    resource "azurerm_storage_account" "production" {
+        id   = "/subscriptions/00000000-0000-0000-0000-000000000003/resourceGroups/rg-platform-prod-weu-001/providers/Microsoft.Storage/storageAccounts/stplatformprodweu001"
+        name = "stplatformprodweu001"
+    }
+
+Plan: 0 to add, 0 to change, 0 to destroy.
+
+Note: The Terraform resource address changed, but the Azure Storage Account was not replaced.

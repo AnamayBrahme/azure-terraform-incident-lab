@@ -1,0 +1,14 @@
+Error: Error acquiring the state lock
+
+Error message: state blob is already locked
+
+Lock Info:
+  ID:        8da21ca2-03d5-fb79-a257-5caa5c942fc3
+  Path:      tfstate/envs/production/platform.terraform.tfstate
+  Operation: OperationTypeApply
+  Who:       gitlab-ci@production-runner-01
+  Version:   1.9.8
+  Created:   2026-07-28 09:01:12.456789 +0000 UTC
+
+Terraform acquires a state lock to protect the state from being written
+by multiple users at the same time. Please resolve the lock above and try again.
