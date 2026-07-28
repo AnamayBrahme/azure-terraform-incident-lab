@@ -1,0 +1,15 @@
+$ nslookup stappdataprodweu001.blob.core.windows.net
+
+Server:  168.63.129.16
+Address: 168.63.129.16#53
+
+Non-authoritative answer:
+stappdataprodweu001.blob.core.windows.net
+    canonical name = stappdataprodweu001.privatelink.blob.core.windows.net.
+
+Name:    stappdataprodweu001.privatelink.blob.core.windows.net
+Address: 10.20.2.4
+
+Result:
+The Storage Account hostname resolves to the Private Endpoint IP.
+Application traffic remains inside the private network path.

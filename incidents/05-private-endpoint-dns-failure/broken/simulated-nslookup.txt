@@ -1,0 +1,18 @@
+$ nslookup stappdataprodweu001.blob.core.windows.net
+
+Server:  168.63.129.16
+Address: 168.63.129.16#53
+
+Non-authoritative answer:
+Name:    stappdataprodweu001.blob.core.windows.net
+Address: 20.60.12.45
+
+Expected:
+stappdataprodweu001.blob.core.windows.net
+    -> stappdataprodweu001.privatelink.blob.core.windows.net
+    -> 10.20.2.4
+
+Result:
+DNS resolved the Storage hostname to a public address.
+The Storage Account has public network access disabled.
+Application connectivity fails.

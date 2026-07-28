@@ -15,3 +15,11 @@ Every incident contains:
 - `fixed/` — corrected Terraform configuration
 - `postmortem.md` — root cause, remediation, prevention, and lessons learned
 - `evidence/` — sanitized validation output, plan excerpts, diagrams, or screenshots
+
+| Incident | Azure area | Status |
+|---|---|---|
+| 01 — Terraform state lock blocks production deployment | Remote state and CI/CD safety | Complete |
+| 02 — Wrong Azure environment targeted by CI/CD | Environment isolation and deployment safety | Complete |
+| 03 — Terraform plan proposes unexpected resource replacement | Lifecycle and change safety | Complete |
+| 04 — Azure Key Vault secret appears in state or CI logs | Secrets management and Managed Identity | Complete |
+| 05 — Azure Private Endpoint is created but DNS resolution fails | Private networking and DNS | Complete |
