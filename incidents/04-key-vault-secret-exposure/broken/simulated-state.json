@@ -1,0 +1,21 @@
+{
+    "warning": "This is simulated evidence. The password value is not real.",
+    "resources": [
+      {
+        "address": "data.azurerm_key_vault_secret.database_password",
+        "values": {
+          "name": "database-password",
+          "value": "EXAMPLE-COMPROMISED-SECRET-DO-NOT-USE"
+        }
+      },
+      {
+        "address": "azurerm_linux_web_app.api",
+        "values": {
+          "name": "app-api-prod-weu-001",
+          "app_settings": {
+            "DATABASE_PASSWORD": "EXAMPLE-COMPROMISED-SECRET-DO-NOT-USE"
+          }
+        }
+      }
+    ]
+  }

@@ -1,0 +1,12 @@
+Running with gitlab-runner 18.x
+
+$ terraform output database_password
+database_password = <sensitive>
+
+$ terraform output -raw database_password
+EXAMPLE-COMPROMISED-SECRET-DO-NOT-USE
+
+$ echo "Database password is: $DATABASE_PASSWORD"
+Database password is: EXAMPLE-COMPROMISED-SECRET-DO-NOT-USE
+
+ERROR: Secret value was exposed in the CI/CD log.
